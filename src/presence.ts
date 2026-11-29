@@ -1,4 +1,6 @@
-import type { SymbolKey } from "@oh-my-pi/pi-tui/theme/symbols";
+import type { Theme } from "@oh-my-pi/pi-coding-agent";
+
+type SymbolKey = Parameters<Theme["symbol"]>[0];
 import { displayName, PARKED_GLYPH, RANK_GLYPH } from "./identity";
 import type { AgentRow } from "./registry";
 

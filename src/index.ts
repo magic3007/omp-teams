@@ -1,6 +1,6 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext, Theme } from "@oh-my-pi/pi-coding-agent";
 import { registerTeamsCommands } from "./commands";
 import { logEvent, openDb, teamsHome } from "./db";
 import { currentPaneId, Herdr, herdrAvailable } from "./herdr";
@@ -17,7 +17,7 @@ import {
 	type WorkerBounds,
 	workerBlockReason,
 } from "./policy";
-import type { ThemeColor } from "@oh-my-pi/pi-tui/theme";
+type ThemeColor = Parameters<Theme["fg"]>[0];
 import { type Painter, paneStateLabels, paneTitle, statusLine, type Tone, widgetLines } from "./presence";
 import { systemPromptFor, taskPreface } from "./prompt";
 import type { AgentRow } from "./registry";
